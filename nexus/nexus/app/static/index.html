@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXUS</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<section id="login" hidden>
+  <form id="login-form" autocomplete="off">
+    <h1>NEXUS</h1>
+    <p>Acesso privado</p>
+    <input id="pw" type="password" placeholder="Senha de acesso" required>
+    <button type="submit">Entrar</button>
+    <p id="login-err" class="err"></p>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <aside id="side">
+    <div class="brand">NEXUS<small>central pessoal de IA</small></div>
+    <button id="new" class="primary">+ Nova conversa</button>
+    <ul id="convs"></ul>
+    <button id="logout" class="ghost">Sair</button>
+  </aside>
+
+  <main>
+    <header>
+      <button id="menu" class="ghost" aria-label="Conversas">☰</button>
+      <h2 id="title"></h2>
+      <button id="clear" class="ghost">Limpar</button>
+      <button id="pbtn" class="ghost" aria-label="Painel">◉</button>
+    </header>
+    <div id="msgs"></div>
+    <div id="typing" hidden><i></i><i></i><i></i> NEXUS está gerando…</div>
+    <form id="form">
+      <textarea id="input" rows="1" maxlength="4000" placeholder="Digite sua mensagem…"></textarea>
+      <button id="send" class="primary" type="submit">Enviar</button>
+    </form>
+  </main>
+
+  <aside id="panel">
+    <h3>Conexão</h3>
+    <div class="row" id="s-gw"><b class="dot idle"></b>Gateway <span class="v">—</span></div>
+    <div class="row" id="s-colab"><b class="dot idle"></b>Colab <span class="v">—</span></div>
+    <div class="row" id="s-model"><b class="dot idle"></b>Modelo <span class="v">—</span></div>
+    <div class="row" id="s-op"><b class="dot idle"></b>Estado <span class="v">ocioso</span></div>
+    <p id="err" class="err"></p>
+    <h3>Controle</h3>
+    <button id="b-start" class="primary">Iniciar modelo</button>
+    <button id="b-stop">Descarregar modelo</button>
+    <button id="b-status">Consultar estado do modelo</button>
+    <button id="b-check">Testar conexão com o Colab</button>
+    <pre id="out"></pre>
+  </aside>
+</div>
+<script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

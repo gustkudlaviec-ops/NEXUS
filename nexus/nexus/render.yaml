@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: nexus
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: COLAB_API_URL
+        sync: false
+      - key: COLAB_API_KEY
+        sync: false
+      - key: NEXUS_ACCESS_PASSWORD
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
